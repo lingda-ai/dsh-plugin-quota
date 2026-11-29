@@ -1,0 +1,80 @@
+{
+  "name": "@lingda-ai/dsh-plugin-quota",
+  "version": "0.1.4",
+  "description": "航油：DSH 预算与熔断。按日/周/月给一个额度，实时显示已用与预测，到线自动降级模型而不是打断会话。只记金额与次数，不记对话内容。",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "budget",
+    "quota",
+    "cost-control",
+    "rate-limit",
+    "observability"
+  ],
+  "license": "Apache-2.0",
+  "author": "LingDaAi",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lingda-ai/dsh-plugin-quota.git"
+  },
+  "homepage": "https://gitee.com/linzhengtong/dsh-plugin-quota#readme",
+  "bugs": {
+    "url": "https://gitee.com/linzhengtong/dsh-plugin-quota/issues"
+  },
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "docs/*.md"
+  ],
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check-listing.mjs",
+    "verify": "node scripts/verify-real-host.mjs",
+    "prepublishOnly": "node scripts/check-listing.mjs --strict"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    },
+    "catalog": {
+      "category": "other",
+      "summary": {
+        "en": "Fuel gives your agents a budget per day, week or month: live spend, a projection for the period, and a breaker that downgrades the model at the limit instead of killing the session. Amounts and counts only — never conversation content.",
+        "zh": "航油：给 Agent 一个按日/周/月的预算。实时已用、按速度预测周期末、到线自动降级模型而不是打断会话。只记金额与次数，不记内容。"
+      },
+      "capabilities": [
+        "session",
+        "local-endpoint",
+        "cost-budget",
+        "model-routing",
+        "dsh-client-ui-sidebar-right"
+      ]
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

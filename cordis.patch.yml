@@ -1,0 +1,8 @@
+# @lingda-ai/dsh-plugin-quota —— 航油：预算与熔断
+#
+# 一个 insert 行即可挂载。Host 半订阅 session/event 累计周期花费，
+# 到线经 agent/request 降级模型，并提供 /dsh-quota/api 只读查询；
+# Client 半在右侧栏注册 quota.fuel tab。
+- insert:
+    - id: lingda-quota
+      name: '@lingda-ai/dsh-plugin-quota'
