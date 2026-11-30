@@ -1,3 +1,6 @@
+> **本仓已合仓至 [lingda-ai/skyport-kit](https://github.com/lingda-ai/skyport-kit)**（2026-11-30）。
+> 后续开发与发版在合仓进行；本仓保留历史与已发布版本，不再更新。
+
 # 航油 · dsh-plugin-quota
 
 > 灵搭「空港」套件的续航岗位。给 Agent 一个**按日/周/月的预算**：
