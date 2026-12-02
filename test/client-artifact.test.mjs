@@ -23,6 +23,22 @@ const fakeReact = {
   useMemo: (fn) => fn(),
 }
 
+// 语言判定的最后一级兜底要在"什么都没有"的环境里测：Node 自带 navigator
+function withNoLanguageEnv(fn) {
+  const hadDoc = Object.getOwnPropertyDescriptor(globalThis, 'document')
+  const hadNav = Object.getOwnPropertyDescriptor(globalThis, 'navigator')
+  try {
+    Object.defineProperty(globalThis, 'document', { value: undefined, configurable: true, writable: true })
+    Object.defineProperty(globalThis, 'navigator', { value: undefined, configurable: true, writable: true })
+    return fn()
+  } finally {
+    if (hadDoc) Object.defineProperty(globalThis, 'document', hadDoc)
+    else delete globalThis.document
+    if (hadNav) Object.defineProperty(globalThis, 'navigator', hadNav)
+    else delete globalThis.navigator
+  }
+}
+
 function load() {
   let captured = null
   const win = { __ModuleLoader__: { load: (definition) => { captured = definition } } }
@@ -80,11 +96,15 @@ test('进度条颜色分档：正常 / 提醒 / 超支', () => {
   assert.equal(__test.fillOf(1.1), '#b4453c')
 })
 
-test('语言按宿主 locale 切换，两本字典键一致', () => {
+test('语言跟随宿主：ctx.locale 快照优先，判不出来才兜底中文', () => {
   const definition = load()
   const { __test } = definition.factory((name) => (name === 'react' ? fakeReact : null))
-  assert.equal(__test.detectLocale({ get: () => ({ getLocale: () => 'en-US' }) }), 'en')
-  assert.equal(__test.detectLocale({}), 'zh')
+  const snap = (id) => ({ get: () => ({ getSnapshot: () => ({ active: id, locales: [] }) }) })
+  assert.equal(__test.detectLocale(snap('en-US')), 'en', '宿主英文 → 整个面板英文，不再中英混排')
+  assert.equal(__test.detectLocale(snap('zh-CN')), 'zh', '宿主中文 → 面板中文')
+  assert.equal(__test.detectLocale({ get: () => ({ getLocale: () => 'zh-CN' }) }), 'zh', '兼容只暴露 getLocale 的实现')
+  assert.equal(__test.pickLocale('ja-JP'), 'en', '只认 zh/en 两本字典，其它语种回落英文')
+  assert.equal(withNoLanguageEnv(() => __test.detectLocale({})), 'zh', '宿主/文档/浏览器都判不出来时才兜底中文')
   assert.equal(__test.DICT.en.title, 'Fuel')
   assert.deepEqual(Object.keys(__test.DICT.zh).sort(), Object.keys(__test.DICT.en).sort())
 })
@@ -152,15 +172,16 @@ test('没有宿主服务时 apply 不抛（降级而不是崩）', () => {
   assert.doesNotThrow(() => apply({ get: (name) => (name === 'sidebarRightTabs' ? { register: () => () => {} } : null) }))
 })
 
-test('语言按宿主 locale 切换，英文机器给英文', () => {
+test('宿主切语言：apply 订阅 locale 变更并重算，不用重开面板', () => {
   const definition = load()
-  const { __test } = definition.factory((name) => (name === 'react' ? fakeReact : null))
-  assert.equal(__test.detectLocale({ get: () => ({ getLocale: () => 'en-US' }) }), 'en')
-  assert.equal(__test.detectLocale({ get: () => ({ getLocale: () => ({ id: 'zh-CN' }) }) }), 'zh')
-  assert.equal(__test.detectLocale({}), 'zh')
-  assert.equal(__test.DICT.en.title, 'Fuel')
-  // 两本字典的键必须完全相同，否则切语言会掉字段
-  assert.deepEqual(Object.keys(__test.DICT.zh).sort(), Object.keys(__test.DICT.en).sort())
+  let active = 'zh'
+  const listeners = []
+  const svc = { getSnapshot: () => ({ active, locales: [] }), subscribe: (fn) => { listeners.push(fn); return () => {} } }
+  const ctx = { get: (name) => (name === 'locale' ? svc : null), effect: (fn) => fn() }
+  assert.doesNotThrow(() => definition.factory((name) => (name === 'react' ? fakeReact : null)).apply(ctx))
+  assert.equal(listeners.length, 1, 'apply 必须订阅宿主 locale，否则切语言要重开页面')
+  active = 'en'
+  assert.doesNotThrow(() => listeners[0]())
 })
 
 test('包声明了右栏模块依赖，否则 client 不会被挂载', () => {

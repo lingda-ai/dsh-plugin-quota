@@ -21,10 +21,11 @@
 ## 安装
 
 ```bash
-dsh plugin --profile <你的 profile> add @lingda-ai/dsh-plugin-quota
+# 装完重启宿主即生效，不用手改 bundles（cordis.patch.yml 会自动组合）
+dsh plugin add @lingda-ai/dsh-plugin-quota --profile <你的 profile>
 ```
 
-或写进 profile 的 `dsh.profile.bundles`。
+> 前提：profile 里已有宿主壳（`@deepseek-ai/dsh-base` + `dsh-acp-app` 或 `dsh-web-app`）。
 
 ## 配置：一个文件，改完即生效
 
