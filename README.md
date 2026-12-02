@@ -1,3 +1,10 @@
+> **本仓已合仓至 [lingda-ai/skyport-kit](https://github.com/lingda-ai/skyport-kit)**（2026-11-30）。
+> 后续开发与发版在合仓进行；本仓保留历史与已发布版本，不再更新。
+> **收录声明 / Listing statement**：本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
+> This project authorizes DSH Plugin (https://dsh-plugin.org/) to list this repository and display its plugin information.
+> **包名提示**：正确包名带 `@lingda-ai/` 前缀。npm 上同名但无 scope 的包由他人发布，与本项目无关，安装请用 scoped 名。
+> 分类 / Category：开发与运维（`dev`）
+
 # 航油 · dsh-plugin-quota
 
 > 灵搭「空港」套件的续航岗位。给 Agent 一个**按日/周/月的预算**：
