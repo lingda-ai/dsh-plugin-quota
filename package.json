@@ -1,6 +1,6 @@
 {
   "name": "@lingda-ai/dsh-plugin-quota",
-  "version": "0.1.14",
+  "version": "0.1.15",
   "description": "航油：DSH 预算与熔断。按日/周/月给一个额度，实时显示已用与预测，到线自动降级模型而不是打断会话。只记金额与次数，不记对话内容。",
   "keywords": [
     "dsh",
@@ -10,7 +10,11 @@
     "quota",
     "cost-control",
     "rate-limit",
-    "observability"
+    "observability",
+    "cost",
+    "spend",
+    "budget-guard",
+    "token-cost"
   ],
   "license": "Apache-2.0",
   "author": "LingDaAi",
@@ -62,8 +66,8 @@
     "catalog": {
       "category": "ui",
       "summary": {
-        "en": "Fuel gives agents a budget per day, week or month: live spend, a projection for the period, and a breaker that downgrades the model at the limit instead of killing the session. Amounts only.",
-        "zh": "航油：给 Agent 一个按日/周/月的预算。实时已用、按速度预测周期末、到线自动降级模型而不是打断会话。只记金额与次数，不记内容。"
+        "en": "Budget guard (codename Fuel): a per-day/week/month spend cap for agents — live spend, end-of-period projection, and a breaker that downgrades the model instead of killing the session. Amounts only.",
+        "zh": "预算与熔断（代号 Fuel）：给 Agent 按日/周/月设额度，实时显示已用金额与周期末预测，到线自动降级模型而不是掐断会话。只记金额与次数，不记内容。"
       },
       "capabilities": [
         "session",
