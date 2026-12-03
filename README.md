@@ -11,7 +11,7 @@ This project authorizes DSH Plugin (https://dsh-plugin.org/) to list this reposi
 > 国内镜像：[Gitee](https://gitee.com/linzhengtong/dsh-plugin-quota)（访问更快，内容与主干同源）
 
 
-> 灵搭「空港」套件的续航岗位。给 Agent 一个**按日/周/月的预算**：
+> **预算与熔断**（代号「航油 / Fuel」）：给 Agent 一个按日/周/月的额度——
 > 实时看见花了多少、按当前速度会不会超、到线时自动降级模型而不是把会话掐死。
 
 装上之后右侧栏多一个「航油」页签，同时 Agent 可以用 `quota_query` 自己问额度。
