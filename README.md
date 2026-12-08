@@ -30,7 +30,7 @@ This project authorizes DSH Plugin (https://dsh-plugin.org/) to list this reposi
 
 ![航油 · 周期预算](docs/assets/panel.png)
 
-> 真实渲染：本周期 ¥0.0488 / ¥20.00，9 次调用，到线降级 v4-flash。实测环境：DeepSeek Harness 0.2.3-alpha.3 的 web profile + 本插件 0.1.x，完整记录见 [dsh-desktop/docs/verified-install.md](https://github.com/lingda-ai/dsh-desktop/blob/main/docs/verified-install.md)。
+> 真实渲染：本周期 ¥0.0488 / ¥20.00，9 次调用，到线降级 v4-flash。实测环境：DeepSeek Harness 0.2.3-alpha.3 的 web profile + 本插件 0.1.x，安装步骤、验证结论与踩坑记录见 [dsh-desktop/docs/verified-install.md](https://github.com/lingda-ai/dsh-desktop/blob/main/docs/verified-install.md)。
 
 和它常一起装的是：[账本](https://github.com/lingda-ai/dsh-plugin-ledger)、[空港](https://github.com/lingda-ai/dsh-plugin-skyport)。想一次装齐就直接用元包 [空港套件](https://github.com/lingda-ai/dsh-plugin-skyport-kit)。
 
