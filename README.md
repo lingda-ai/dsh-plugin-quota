@@ -157,6 +157,11 @@ node scripts/dev-stub-llm.mjs 8791                           # 没 key 时联调
 - **0.1.2** — 金额口径与账本同源；周期预算 + 回滞式熔断；策略非法字段回退并给出告警。
 - **0.1.0** — 首个可用版本：日/周/月周期、面板、只读 API、到线动作。
 
+## 装不上？进群
+
+- 微信搜一搜公众号 **「灵搭AI」**，关注后回复 **「群」** 拿入群方式（公众号码是静态码，不会过期）
+- 用法问题请开 [Discussions](https://github.com/lingda-ai/dsh-desktop/discussions)，答案能被搜到，不用在群里反复问
+
 ## 许可
 
 Apache-2.0 © LingDaAi
