@@ -159,7 +159,7 @@ node scripts/dev-stub-llm.mjs 8791                           # 没 key 时联调
 
 ## 装不上？进群
 
-- 微信搜一搜公众号 **「灵搭AI」**，关注后回复 **「群」** 拿入群方式（公众号码是静态码，不会过期）
+- 微信搜一搜公众号 **「林正深研」**（ID `linzhengview`），关注后回复 **「群」** 拿入群方式（公众号码是静态码，不会过期）
 - 用法问题请开 [Discussions](https://github.com/lingda-ai/dsh-desktop/discussions)，答案能被搜到，不用在群里反复问
 
 ## 许可
