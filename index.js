@@ -17,6 +17,7 @@ import { loadPolicy, defaultPolicyPath, budgetArmed } from './lib/policy.js'
 import { createBreaker, actionOf, LEVEL_LIMIT, LEVEL_WARN } from './lib/breaker.js'
 import { loadRates, defaultPricingPath, normalizeUsage } from './lib/rates.js'
 import { spendOf } from './lib/usage.js'
+import { rejectUntrusted } from './lib/admission.js'
 import { createApi, handleRequest, API_PREFIX } from './lib/route.js'
 import { createQuotaTool } from './lib/tool.js'
 import { baseName } from './lib/redact.js'
@@ -29,6 +30,7 @@ export const inject = []
 const SERVICE_KEY = 'quota'
 
 export function apply(ctx, config = {}) {
+  let connection = null
   const policyPath = config.policyPath ?? defaultPolicyPath()
   const rates = loadRates({ pricingPath: config.pricingPath ?? defaultPricingPath() })
 
@@ -145,13 +147,17 @@ export function apply(ctx, config = {}) {
   const route = {
     kind: 'prefix',
     path: API_PREFIX,
-    handler: (req, res) => handleRequest(api, req, res),
+    handler: (req, res) => {
+      if (rejectUntrusted(req, res, connection)) return
+      return handleRequest(api, req, res)
+    },
   }
 
   try {
     if (typeof ctx.inject === 'function') {
-      ctx.inject(['webServer'], (inner) => {
+      ctx.inject(['webServer', 'connection?'], (inner) => {
         const webServer = inner.webServer ?? (typeof inner.get === 'function' ? inner.get('webServer') : null)
+        connection = inner.connection ?? (typeof inner.get === 'function' ? inner.get('connection') : null)
         if (!webServer || typeof webServer.register !== 'function') return
         if (typeof inner.effect === 'function') inner.effect(() => webServer.register(route))
         else webServer.register(route)
